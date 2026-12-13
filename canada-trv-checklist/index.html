@@ -44,14 +44,77 @@ ol.time li{margin-bottom:8px}
 footer{padding:24px 16px;text-align:center;color:var(--muted);font-size:.9rem}
 a{color:var(--blue)}
 @media print{header .lang,.btn,#form{display:none}body{background:#fff}.card{box-shadow:none}}
+
+/* compact embed layout (steps) */
+body{line-height:1.55;font-size:14px}
+header{padding:8px 10px}
+header h1{margin:0 0 2px;font-size:1rem;line-height:1.45}
+header p{font-size:.76rem;line-height:1.45}
+.lang{padding:3px 10px;font-size:.8rem}
+.wrap{padding:0 8px}
+.card{padding:8px 10px;margin:6px 0;border-radius:10px}
+.card h2{font-size:.98rem;margin:0 0 4px}
+.grid{grid-template-columns:1fr 1fr;gap:5px 8px}
+label{font-size:.76rem;line-height:1.35}
+select,input[type=number]{padding:4px 6px;font-size:.84rem;margin-top:2px}
+.btn{padding:6px 14px;font-size:.9rem}
+ul.check li{padding:3px 4px;gap:6px;font-size:.8rem;line-height:1.45}
+ul.check li input{margin-top:4px}
+table td,table th{padding:4px 6px;font-size:.82rem}
+ol.time{margin:4px 0;padding-inline-start:20px}
+ol.time li{margin-bottom:3px;font-size:.8rem;line-height:1.45}
+.note{font-size:.74rem;line-height:1.45;margin:3px 0}
+.brand{padding:6px 10px;font-size:.8rem}
+footer{padding:4px 8px 6px;font-size:.72rem;line-height:1.45}
+footer p{margin:2px 0}
+.steps{display:flex;gap:4px;margin:6px 0 0}
+.steps button{flex:1;border:1px solid #c7d6f2;background:#fff;color:var(--blue);border-radius:8px;padding:5px 2px;font-family:inherit;font-size:.76rem;cursor:pointer;font-weight:600;min-height:32px}
+.steps button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.steps button:disabled{opacity:.45;cursor:default}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.navrow .btn{padding:5px 12px;font-size:.84rem}
+#form p{margin:8px 0 2px}
+@media (min-width:700px){body{font-size:15px}.grid{grid-template-columns:repeat(4,1fr)}header h1{font-size:1.15rem}}
+
+@media (max-width:699px){
+body{font-size:13px;line-height:1.4}
+header{padding:6px 8px}
+header h1{font-size:.95rem}
+header p{font-size:.7rem;line-height:1.4}
+.card{padding:6px 8px;margin:5px 0}
+.grid{gap:3px 8px}
+label{font-size:.72rem;line-height:1.3}
+select,input[type=number]{padding:3px 5px;font-size:.82rem}
+#form p{margin:5px 0 0}
+.brand,.brand p{font-size:.72rem;line-height:1.4}
+footer{padding:3px 8px 5px;font-size:.68rem}
+footer .brandp, footer p{margin:1px 0}
+}
+footer p[data-i18n="brandBox"]{color:var(--ink)}
+.pager{justify-content:center;gap:10px;margin-top:4px}
+.pager span{font-size:.76rem;color:var(--muted)}
+.pager .btn{padding:3px 12px;font-size:.8rem}
+.pager .btn:disabled{opacity:.4}
+
+details.sub summary{cursor:pointer;font-size:.72rem;opacity:.95}
+header details.sub summary{color:#fff}
+details.sub p{margin:2px 0}
+@media (min-width:700px){details.sub summary{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
 <h1 data-i18n="title">چک‌لیست مدارک و برآورد هزینه ویزای توریستی کانادا (TRV) — ابزار رایگان نیلگام</h1>
-<p data-i18n="subtitle">برای متقاضیان ایرانی؛ بر پایه چک‌لیست رسمی دفتر ویزای آنکارا (IMM 5855) و جدول هزینه‌های IRCC. تهیه‌شده توسط نیلگام (Nilgam) با ۱۸ سال تجربه در پرونده‌های ویزا.</p>
+<details class="sub" id="subD"><summary data-i18n="aboutTool">دربارهٔ این ابزار</summary><p data-i18n="subtitle">برای متقاضیان ایرانی؛ بر پایه چک‌لیست رسمی دفتر ویزای آنکارا (IMM 5855) و جدول هزینه‌های IRCC. تهیه‌شده توسط نیلگام (Nilgam) با ۱۸ سال تجربه در پرونده‌های ویزا.</p></details>
 </div></header>
+<div class="wrap"><div class="steps" id="steps">
+<button type="button" data-s="form" class="on" data-i18n="st1">۱. شرایط شما</button>
+<button type="button" data-s="out" data-i18n="st2">۲. چک‌لیست</button>
+<button type="button" data-s="costCard" data-i18n="st3">۳. هزینه</button>
+<button type="button" data-s="timeCard" data-i18n="st4">۴. مراحل</button>
+</div></div>
+
 <main class="wrap">
 <section class="card" id="form">
 <h2 data-i18n="formTitle">۱. شرایط خودتان را انتخاب کنید</h2>
@@ -84,27 +147,29 @@ a{color:var(--blue)}
 <h2 data-i18n="listTitle">۲. چک‌لیست شخصی مدارک شما</h2>
 <p class="note" data-i18n="listNote">تیک بزنید؛ وضعیت روی همین دستگاه ذخیره می‌شود. فهرست نهایی را با چک‌لیست شخصی سامانه IRCC تطبیق دهید.</p>
 <ul class="check" id="list"></ul>
-<p><button class="btn sec" onclick="window.print()" data-i18n="print">چاپ / ذخیره PDF</button></p>
+<div class="navrow pager" id="pager"><button type="button" class="btn sec" id="pgPrev" onclick="page(-1)" data-i18n="pgPrev">قبلی</button><span id="pgInfo"></span><button type="button" class="btn sec" id="pgNext" onclick="page(1)" data-i18n="pgNext">بعدی</button></div>
+<div class="navrow"><button type="button" class="btn sec" onclick="go('form')" data-i18n="prev">مرحله قبل</button><button class="btn sec" onclick="window.print()" data-i18n="print">چاپ / ذخیره PDF</button><button type="button" class="btn" onclick="go('costCard')" data-i18n="next">مرحله بعد</button></div>
 </section>
 
 <section class="card" id="costCard" hidden>
 <h2 data-i18n="costTitle">۳. برآورد هزینه دولتی (دلار کانادا)</h2>
 <table id="cost"></table>
+<div class="navrow" id="costNav"><button type="button" class="btn sec" onclick="go('out')" data-i18n="prev">مرحله قبل</button><button type="button" class="btn" onclick="go('timeCard')" data-i18n="next">مرحله بعد</button></div>
 <p class="note" data-i18n="costNote">مبالغ دولتی طبق جدول رسمی IRCC (بررسی ۱۳ نوامبر ۲۰۲۶) و صفحه ویزای کانادای نیلگام است. هزینه خدمات، ترجمه رسمی، سفر برای انگشت‌نگاری و ارسال پاسپورت جداست؛ برای هزینه خدمات نیلگام صفحه محصول را ببینید.</p>
 </section>
 
 <section class="card" id="timeCard" hidden>
 <h2 data-i18n="timeTitle">۴. مراحل و زمان‌بندی</h2>
 <ol class="time" id="time"></ol>
+<div class="navrow pager" id="tpager"><button type="button" class="btn sec" id="tpPrev" onclick="tpage(-1)" data-i18n="pgPrev">قبلی</button><span id="tpInfo"></span><button type="button" class="btn sec" id="tpNext" onclick="tpage(1)" data-i18n="pgNext">بعدی</button></div>
+<div class="navrow"><button type="button" class="btn sec" onclick="go('costCard')" data-i18n="prev">مرحله قبل</button><button type="button" class="btn sec" onclick="go('form')" data-i18n="edit">ویرایش شرایط</button></div>
 <p class="note" data-i18n="timeNote">مدت بررسی را فقط از ابزار رسمی زمان بررسی IRCC ببینید؛ این مدت تغییر می‌کند و هیچ زمان یا نتیجه‌ای تضمین‌شده نیست.</p>
 </section>
 
-<section class="card brand">
-<p data-i18n="brandBox">این ابزار را نیلگام (Nilgam Group) رایگان منتشر کرده است. برای بررسی رایگان شرایط و راهنمای کامل مدارک، صفحه <a href="https://nilgam.com/tourist-visa/canada/">ویزای توریستی کانادا در نیلگام</a> را ببینید.</p>
-</section>
 </main>
 <footer>
-<p data-i18n="sources">منابع: IMM 5855 (چک‌لیست دفتر آنکارا)، جدول هزینه‌های IRCC، صفحه «Find a visa application centre» در canada.ca، صفحه ویزای کانادای نیلگام. آخرین بازبینی: ۱۴ دسامبر ۲۰۲۶.</p>
+<p data-i18n="brandBox">این ابزار را نیلگام (Nilgam Group) رایگان منتشر کرده است. برای بررسی رایگان شرایط و راهنمای کامل مدارک، صفحه <a href="https://nilgam.com/tourist-visa/canada/">ویزای توریستی کانادا در نیلگام</a> را ببینید.</p>
+<details class="sub" id="srcD"><summary data-i18n="srcTitle">منابع و بازبینی</summary><p data-i18n="sources">منابع: IMM 5855 (چک‌لیست دفتر آنکارا)، جدول هزینه‌های IRCC، صفحه «Find a visa application centre» در canada.ca، صفحه ویزای کانادای نیلگام. آخرین بازبینی: ۱۴ دسامبر ۲۰۲۶.</p></details>
 <p>© Nilgam Group — <a href="https://nilgam.com/tourist-visa/canada/">nilgam.com/tourist-visa/canada/</a></p>
 </footer>
 <script>
@@ -121,6 +186,7 @@ yes:"Yes",no:"No",build:"Build my checklist & estimate",listTitle:"2. Your perso
 costTitle:"3. Government fee estimate (CAD)",costNote:"Government amounts follow the official IRCC fee list (checked 13 Nov 2026) and Nilgam's Canada visa page. Service fees, certified translation, travel for biometrics and passport transfer are separate; see the Nilgam product page for Nilgam's service fees.",
 timeTitle:"4. Steps and timeline",timeNote:"Check processing time only on the official IRCC processing-times tool; it changes and no time or outcome is guaranteed.",
 brandBox:"This tool is published free by Nilgam Group (نیلگام). For a free eligibility review and the full document guide, see <a href='https://nilgam.com/tourist-visa/canada/'>Canada tourist visa at Nilgam</a>.",
+aboutTool:"About this tool",srcTitle:"Sources and review",pgPrev:"Previous",pgNext:"Next",st1:"1. Your situation",st2:"2. Checklist",st3:"3. Fees",st4:"4. Steps",prev:"Previous step",next:"Next step",edit:"Edit my situation",
 sources:"Sources: IMM 5855 (Ankara office checklist), IRCC fee list, canada.ca 'Find a visa application centre', Nilgam Canada visa page. Last reviewed: 14 December 2026."}
 };
 document.querySelectorAll('[data-i18n]').forEach(function(e){T.fa[e.getAttribute('data-i18n')]=e.innerHTML;});
@@ -128,7 +194,7 @@ function t(k){return (T[LANG][k]||T.fa[k]||k);}
 function toggleLang(){LANG=(LANG==='fa')?'en':'fa';document.documentElement.lang=LANG;document.documentElement.dir=(LANG==='fa')?'rtl':'ltr';
 document.getElementById('langBtn').textContent=(LANG==='fa')?'English':'فارسی';
 document.querySelectorAll('[data-i18n]').forEach(function(e){e.innerHTML=t(e.getAttribute('data-i18n'));});
-if(!document.getElementById('out').hidden)build();}
+if(BUILT){var c=CUR;build();go(c);}}
 var TAGEN={'همه':'all','مالی':'funds','فرم':'form','سفر':'travel','شغل':'job','الزامی آنکارا':'Ankara required','میزبان':'host','کودک':'child'};
 var D={
 passport:["گذرنامه با حداقل ۶ ماه اعتبار؛ اسکن رنگی صفحه مشخصات و همه صفحات دارای مهر یا ویزا","Passport valid at least 6 months; colour scan of the bio page and every page with stamps or visas","همه"],
@@ -164,7 +230,7 @@ var keys=['passport','oldpass','shen','trans','bank','assets','fam','loe','itin'
 if(job==='employee')keys.push('emp','pay');if(job==='self')keys.push('biz');if(job==='retired')keys.push('ret');if(job==='student')keys.push('stu');if(job==='home')keys.push('home');
 if(male==='yes')keys.push('mil');if(payer==='family')keys.push('sponsorIr');if(host==='yes'||payer==='host')keys.push('inv');if(payer==='host')keys.push('hostFin');
 if(minor==='yes')keys.push('minor');if(bg==='yes')keys.push('sch1');
-document.getElementById('list').innerHTML=keys.map(li).join('');
+KEYS=keys;PAGE=0;renderList();
 var app=Math.min(100*people, people>=5?500:100*people);var bf=bio===0?0:(bio>=2?Math.min(85*bio,170):85);
 var lbl=LANG==='fa'?['هزینه بررسی درخواست (۱۰۰ برای هر نفر؛ سقف ۵۰۰ برای خانواده ۵ نفره+)','هزینه انگشت‌نگاری (۸۵ برای هر نفر؛ سقف ۱۷۰ برای خانواده)','جمع هزینه دولتی','دلار کانادا']:['Application fee (100 per person; max 500 for a family of 5+)','Biometrics fee (85 per person; max 170 per family)','Total government fees','CAD'];
 document.getElementById('cost').innerHTML='<tr><td>'+lbl[0]+'</td><td>'+fmt(app)+' '+lbl[3]+'</td></tr><tr><td>'+lbl[1]+'</td><td>'+fmt(bf)+' '+lbl[3]+'</td></tr><tr class="total"><td>'+lbl[2]+'</td><td>'+fmt(app+bf)+' '+lbl[3]+'</td></tr>';
@@ -182,9 +248,49 @@ var steps=LANG==='fa'?[
 'Give biometrics at a VAC outside Iran: Ankara, Istanbul, Erbil, Yerevan or Dubai (appointments are free).',
 'Assessment at the Ankara visa office; check the duration on the official IRCC tool.',
 'If IRCC sends a passport request, submit the passport to a VAC for the visa counterfoil; Nilgam runs passport pickup on Sunday and Wednesday flights.'];
-document.getElementById('time').innerHTML=steps.map(function(s){return '<li>'+s+'</li>';}).join('');
-['out','costCard','timeCard'].forEach(function(i){document.getElementById(i).hidden=false;});
-document.getElementById('out').scrollIntoView({behavior:'smooth'});}
+STEPS=steps;TPAGE=0;renderTime();
+BUILT=true;go('out');}
+
+var BUILT=false,CUR='form';
+var ORDER=['form','out','costCard','timeCard'];
+function go(id){
+ if(id!=='form'&&!BUILT)return;
+ CUR=id;
+ ORDER.forEach(function(k){document.getElementById(k).hidden=(k!==id);});
+ document.querySelectorAll('#steps button').forEach(function(b){var k=b.getAttribute('data-s');b.classList.toggle('on',k===id);b.disabled=(k!=='form'&&!BUILT);});
+}
+document.querySelectorAll('#steps button').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-s'));};});
+
+var KEYS=[],PAGE=0;
+function perPage(){return (window.matchMedia&&window.matchMedia('(max-width:699px)').matches)?4:8;}
+function renderList(){
+ var pp=perPage(),pages=Math.max(1,Math.ceil(KEYS.length/pp));
+ if(PAGE>=pages)PAGE=pages-1; if(PAGE<0)PAGE=0;
+ document.getElementById('list').innerHTML=KEYS.slice(PAGE*pp,PAGE*pp+pp).map(li).join('');
+ var f=function(n){return fmt(n);};
+ document.getElementById('pgInfo').textContent=(LANG==='fa'?'صفحه ':'Page ')+f(PAGE+1)+(LANG==='fa'?' از ':' of ')+f(pages)+' · '+(LANG==='fa'?'کل موارد: ':'items: ')+f(KEYS.length);
+ document.getElementById('pgPrev').disabled=(PAGE===0);
+ document.getElementById('pgNext').disabled=(PAGE>=pages-1);
+ document.getElementById('pager').style.display=(pages>1)?'flex':'none';
+}
+function page(d){PAGE+=d;renderList();}
+window.addEventListener('resize',function(){if(KEYS.length)renderList();});
+
+(function(){function fit(){var wide=!(window.matchMedia&&window.matchMedia('(max-width:699px)').matches);['subD','srcD'].forEach(function(i){var d=document.getElementById(i);if(d)d.open=wide;});}fit();window.addEventListener('resize',fit);})();
+
+var STEPS=[],TPAGE=0;
+function renderTime(){
+ var mobile=(window.matchMedia&&window.matchMedia('(max-width:699px)').matches);
+ var pp=mobile?3:STEPS.length,pages=Math.max(1,Math.ceil(STEPS.length/pp));
+ if(TPAGE>=pages)TPAGE=pages-1; if(TPAGE<0)TPAGE=0;
+ document.getElementById('time').innerHTML=STEPS.slice(TPAGE*pp,TPAGE*pp+pp).map(function(s,i){return '<li value="'+(TPAGE*pp+i+1)+'">'+s+'</li>';}).join('');
+ document.getElementById('tpInfo').textContent=(LANG==='fa'?'صفحه ':'Page ')+fmt(TPAGE+1)+(LANG==='fa'?' از ':' of ')+fmt(pages);
+ document.getElementById('tpPrev').disabled=(TPAGE===0);
+ document.getElementById('tpNext').disabled=(TPAGE>=pages-1);
+ document.getElementById('tpager').style.display=(pages>1)?'flex':'none';
+}
+function tpage(d){TPAGE+=d;renderTime();}
+window.addEventListener('resize',function(){if(STEPS.length)renderTime();});
 function val(i){return document.getElementById(i).value;}
 </script>
 </body>
